@@ -41,7 +41,7 @@ export function useSeo(): void {
       name: clinicConfig.clinicName,
       description: clinicConfig.seo.description,
       telephone: clinicConfig.phoneDisplay,
-      email: clinicConfig.email,
+      ...(clinicConfig.email ? { email: clinicConfig.email } : {}),
       address: {
         '@type': 'PostalAddress',
         streetAddress: clinicConfig.address,

@@ -10,6 +10,11 @@ export function HeroVisual() {
     stats,
     zone,
   } = clinicConfig;
+  const yearsOfExperience = stats.yearsExperience ?? 0;
+  const primaryStat =
+    yearsOfExperience > 0
+      ? { value: `${yearsOfExperience}+`, label: 'Años exp.' }
+      : { value: `${stats.specialists}`, label: 'Especialistas' };
 
   return (
     <div className="relative mx-auto w-full min-w-0 max-w-[430px] lg:mr-0">
@@ -117,10 +122,10 @@ export function HeroVisual() {
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-2xl border border-white/10 bg-white/[0.05] px-2 py-3 text-center backdrop-blur-sm">
               <p className="font-display text-2xl leading-none text-white">
-                {stats.yearsExperience}+
+                {primaryStat.value}
               </p>
               <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white/60 sm:text-[10px]">
-                Años exp.
+                {primaryStat.label}
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.05] px-2 py-3 text-center backdrop-blur-sm">

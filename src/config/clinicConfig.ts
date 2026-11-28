@@ -29,7 +29,8 @@ export interface ClinicStats {
   googleRating: number;
   reviewCount: number;
   reviewsLabel: string;
-  yearsExperience: number;
+  specialists: number;
+  yearsExperience?: number;
 }
 
 export interface Service {
@@ -76,6 +77,7 @@ export interface SectionCopy {
 
 export interface ClinicConfig {
   clinicName: string;
+  brandName?: string;
   doctorName: string;
   doctorRole: string;
   tagline: string;
@@ -86,7 +88,7 @@ export interface ClinicConfig {
   schedule: ScheduleEntry[];
   whatsappNumber: string;
   phoneDisplay: string;
-  email: string;
+  email: string | null;
   logoUrl: string | null;
   theme: ThemeConfig;
   stats: ClinicStats;
@@ -141,22 +143,23 @@ export interface ClinicConfig {
 }
 
 export const clinicConfig: ClinicConfig = {
-  clinicName: 'Lumen Odontología',
-  doctorName: 'Dra. Valeria Rueda',
-  doctorRole: 'Odontología estética y rehabilitación oral',
-  tagline: 'Odontología integral y estética de alta precisión.',
-  zone: 'Chapinero, Bogotá',
-  address: 'Calle 70 # 5-23, Chapinero Alto, Bogotá',
+  clinicName: 'Glück Odontología Especializada',
+  brandName: 'Glück Odontología',
+  doctorName: 'Equipo Glück',
+  doctorRole: 'Odontología Especializada',
+  tagline: 'Odontología especializada en Torre Galerías, Bogotá.',
+  zone: 'Torre Galerías, Bogotá',
+  address: 'Cl. 53b #24-80, Torre Galerías, Bogotá',
   city: 'Bogotá',
   region: 'Cundinamarca',
   schedule: [
-    { days: 'Lunes a viernes', hours: '8:00 a. m. – 6:00 p. m.' },
-    { days: 'Sábados', hours: '9:00 a. m. – 1:00 p. m.' },
+    { days: 'Lunes a viernes', hours: '7:00 a. m. – 7:00 p. m.' },
+    { days: 'Sábados', hours: '8:00 a. m. – 5:00 p. m.' },
     { days: 'Domingos y festivos', hours: 'Cerrado' },
   ],
-  whatsappNumber: '573001234567',
-  phoneDisplay: '+57 300 123 4567',
-  email: 'hola@lumenodontologia.co',
+  whatsappNumber: '573059370931',
+  phoneDisplay: '+57 305 937 0931',
+  email: null,
   logoUrl: null,
   theme: {
     primary: '#0D9488',
@@ -173,10 +176,10 @@ export const clinicConfig: ClinicConfig = {
     star: '#F59E0B',
   },
   stats: {
-    googleRating: 4.9,
-    reviewCount: 84,
-    reviewsLabel: '+80 reseñas verificadas',
-    yearsExperience: 12,
+    googleRating: 4.8,
+    reviewCount: 19,
+    reviewsLabel: '19 reseñas verificadas',
+    specialists: 4,
   },
   services: [
     {
@@ -224,29 +227,29 @@ export const clinicConfig: ClinicConfig = {
   ],
   testimonials: [
     {
-      name: 'Mariana G.',
-      treatment: 'Diseño de sonrisa',
+      name: 'Daniela C.',
+      treatment: 'Paciente recurrente',
       quote:
-        'Llegué con miedo a que se viera artificial y el resultado fue todo lo contrario. La doctora Valeria me explicó cada paso y la sonrisa se ve natural. El acompañamiento después del tratamiento fue impecable.',
+        'Es el mejor consultorio odontológico. Viajo cada año desde el exterior exclusivamente para atenderme con ellos. Las doctoras son increíblemente amables, atentas y profesionales. Los recomiendo con total confianza.',
       rating: 5,
     },
     {
-      name: 'Andrés C.',
-      treatment: 'Implantes dentales',
+      name: 'Andrés M.',
+      treatment: 'Atención especializada',
       quote:
-        'Llevaba meses postergando la cita por una muela perdida. En Lumen todo fue claro desde la valoración: alternativas, tiempos y cuidados. Hoy vuelvo a comer sin molestias y con mucha más confianza.',
+        'El profesionalismo y la calidad humana de la doctora Diana son espectaculares. La mejor odontóloga, lejos.',
       rating: 5,
     },
     {
-      name: 'Paula R.',
-      treatment: 'Ortodoncia',
+      name: 'Angelica A.',
+      treatment: 'Paciente verificada',
       quote:
-        'El seguimiento con escáner me dio mucha tranquilidad. Cada control fue puntual y siempre resolvieron mis dudas por WhatsApp. Se nota el cuidado en cada detalle y el resultado habla por sí solo.',
+        'Son excelentes profesionales, su servicio es impecable, siempre brindando atención detallada y un trato humano. La calidad de su trabajo y el compromiso con el paciente es realmente destacable.',
       rating: 5,
     },
   ],
   googleMapsEmbedUrl:
-    'https://www.google.com/maps?q=Calle%2070%20%235-23%2C%20Chapinero%2C%20Bogot%C3%A1%2C%20Colombia&z=16&output=embed',
+    'https://www.google.com/maps?cid=16103925136591227474&z=17&output=embed',
   navigation: [
     { label: 'Tratamientos', href: '#tratamientos' },
     { label: 'Nosotros', href: '#nosotros' },
@@ -267,8 +270,8 @@ export const clinicConfig: ClinicConfig = {
     },
     {
       icon: 'location',
-      title: 'Ubicación central',
-      description: 'En Chapinero, con fácil acceso y parqueadero cercano.',
+      title: 'Ubicación en Galerías',
+      description: 'En Torre Galerías, con acceso sencillo desde la Calle 53B.',
     },
   ],
   differentials: [
@@ -295,13 +298,13 @@ export const clinicConfig: ClinicConfig = {
     title: 'Una sonrisa sana,',
     titleAccent: 'diseñada para durar.',
     description:
-      'En Lumen unimos diagnóstico preciso, tecnología digital y un trato cercano para que recuperes la salud y la estética de tu sonrisa, sin tratamientos innecesarios ni sorpresas.',
+      'En Glück unimos diagnóstico preciso, tecnología digital y un trato cercano para que recuperes la salud y la estética de tu sonrisa, sin tratamientos innecesarios ni sorpresas.',
     primaryCta: 'Agendar valoración por WhatsApp',
     secondaryCta: 'Ver tratamientos',
     microPoints: [
       'Diagnóstico claro y honesto',
-      'Tecnología digital',
-      'Financiación disponible',
+      'Equipo de especialistas',
+      'En Torre Galerías, Bogotá',
     ],
   },
   sections: {
@@ -324,33 +327,33 @@ export const clinicConfig: ClinicConfig = {
       eyebrow: 'Opiniones',
       title: 'Pacientes que volvieron a sonreír con confianza',
       description:
-        'Historias de personas que encontraron en Lumen un lugar para cuidar su sonrisa sin miedo y con resultados naturales.',
+        'Historias de personas que encontraron en Glück un lugar para cuidar su sonrisa con profesionales cercanos y resultados naturales.',
     },
     location: {
       eyebrow: 'Visítanos',
-      title: 'En el corazón de Chapinero',
+      title: 'En el corazón de Galerías',
       description:
-        'A pocos minutos de la Zona G, con acceso sencillo y un espacio pensado para que te sientas en calma desde que llegas.',
+        'En Torre Galerías, sobre la Calle 53B, con acceso sencillo desde distintos puntos de Bogotá y un espacio pensado para que te sientas en calma desde que llegas.',
       addressLabel: 'Dirección',
       scheduleLabel: 'Horario de atención',
       phoneLabel: 'Teléfono',
       emailLabel: 'Correo',
       directionsCta: 'Cómo llegar',
       whatsappCta: 'Escribir por WhatsApp',
-      note: 'Agenda tu visita y te compartimos las indicaciones de acceso y parqueadero.',
+      note: 'Agenda tu visita y te compartimos las indicaciones de acceso.',
     },
   },
   footer: {
     description:
-      'Odontología integral y estética en Bogotá. Atención personalizada y planes de tratamiento claros.',
+      'Odontología especializada en Torre Galerías, Bogotá. Atención personalizada y planes de tratamiento claros.',
     navigationLabel: 'Navegación',
     contactLabel: 'Contacto',
     scheduleLabel: 'Horarios',
     rights: 'Todos los derechos reservados.',
   },
   seo: {
-    title: 'Lumen Odontología | Clínica dental en Chapinero, Bogotá',
+    title: 'Glück Odontología Especializada | Odontología en Galerías, Bogotá',
     description:
-      'Odontología integral y estética en Chapinero, Bogotá. Diseño de sonrisa, ortodoncia, implantes y rehabilitación oral. Agenda tu valoración por WhatsApp.',
+      'Odontología especializada en Torre Galerías, Bogotá. Ortodoncia, diseño de sonrisa, implantes y rehabilitación oral. Agenda tu valoración por WhatsApp.',
   },
 };

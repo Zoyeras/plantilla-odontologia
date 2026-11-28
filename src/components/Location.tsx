@@ -102,26 +102,28 @@ export function Location() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark">
-                    <Mail
-                      className="size-[18px]"
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                      {copy.emailLabel}
-                    </p>
-                    <a
-                      href={`mailto:${email}`}
-                      className="mt-1 block break-words text-[14px] font-medium text-ink transition-colors hover:text-brand-dark"
-                    >
-                      {email}
-                    </a>
+                {email ? (
+                  <div className="flex items-start gap-3.5">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark">
+                      <Mail
+                        className="size-[18px]"
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+                        {copy.emailLabel}
+                      </p>
+                      <a
+                        href={`mailto:${email}`}
+                        className="mt-1 block break-words text-[14px] font-medium text-ink transition-colors hover:text-brand-dark"
+                      >
+                        {email}
+                      </a>
+                    </div>
                   </div>
-                </div>
+                ) : null}
               </div>
             </div>
 

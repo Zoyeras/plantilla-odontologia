@@ -81,17 +81,19 @@ export function Footer() {
                 />
                 {clinicConfig.phoneDisplay}
               </a>
-              <a
-                href={`mailto:${clinicConfig.email}`}
-                className="flex items-center gap-2.5 text-[12px] text-white/65 transition-colors hover:text-white"
-              >
-                <Mail
-                  className="size-3.5 shrink-0"
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                />
-                {clinicConfig.email}
-              </a>
+              {clinicConfig.email ? (
+                <a
+                  href={`mailto:${clinicConfig.email}`}
+                  className="flex items-center gap-2.5 text-[12px] text-white/65 transition-colors hover:text-white"
+                >
+                  <Mail
+                    className="size-3.5 shrink-0"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                  {clinicConfig.email}
+                </a>
+              ) : null}
             </div>
 
             <h2 className="mt-6 text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">

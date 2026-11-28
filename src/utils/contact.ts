@@ -19,7 +19,9 @@ export const appointmentWhatsAppUrl = buildWhatsAppUrl(
 );
 
 export function getDirectionsUrl(): string {
-  const destination = encodeURIComponent(clinicConfig.address);
+  const destination = encodeURIComponent(
+    `${clinicConfig.clinicName}, ${clinicConfig.address}`,
+  );
 
   return `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
 }

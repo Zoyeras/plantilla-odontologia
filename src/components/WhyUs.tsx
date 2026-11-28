@@ -14,10 +14,15 @@ const icons: Record<DifferentialIcon, LucideIcon> = {
 
 export function WhyUs() {
   const { differentials, sections, stats } = clinicConfig;
+  const yearsOfExperience = stats.yearsExperience ?? 0;
   const summaryStats = [
     {
-      value: `${stats.yearsExperience}+`,
-      label: 'Años de experiencia',
+      value:
+        yearsOfExperience > 0
+          ? `${yearsOfExperience}+`
+          : `${stats.specialists}`,
+      label:
+        yearsOfExperience > 0 ? 'Años de experiencia' : 'Especialistas',
     },
     {
       value: `${stats.googleRating}`,

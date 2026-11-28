@@ -9,6 +9,7 @@ interface LogoProps {
 export function Logo({ variant = 'default' }: LogoProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const isLight = variant === 'light';
+  const displayName = clinicConfig.brandName ?? clinicConfig.clinicName;
   const showImage = Boolean(clinicConfig.logoUrl) && !imageFailed;
 
   return (
@@ -41,7 +42,7 @@ export function Logo({ variant = 'default' }: LogoProps) {
             isLight ? 'text-white' : 'text-ink'
           }`}
         >
-          {clinicConfig.clinicName}
+          {displayName}
         </span>
         <span
           className={`mt-1 block truncate text-[8px] font-bold uppercase leading-none tracking-[0.22em] sm:text-[9px] ${
