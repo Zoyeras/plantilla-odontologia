@@ -113,10 +113,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-5 text-[10px] text-white/50">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-5 text-[10px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {clinicConfig.clinicName}. {footer.rights}
           </p>
+          {footer.previewNotice ? (
+            <p className="inline-flex items-center gap-1.5 text-white/55">
+              <span
+                className="size-1 rounded-full bg-accent"
+                aria-hidden="true"
+              />
+              {footer.previewNotice}
+            </p>
+          ) : null}
         </div>
       </div>
     </footer>

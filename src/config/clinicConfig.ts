@@ -135,6 +135,7 @@ export interface ClinicConfig {
     contactLabel: string;
     scheduleLabel: string;
     rights: string;
+    previewNotice?: string | null;
   };
   seo: {
     title: string;
@@ -350,6 +351,8 @@ export const clinicConfig: ClinicConfig = {
     contactLabel: 'Contacto',
     scheduleLabel: 'Horarios',
     rights: 'Todos los derechos reservados.',
+    previewNotice:
+      'Propuesta visual preparada por Zoyeras Dev — Vista previa',
   },
   seo: {
     title: 'Glück Odontología Especializada | Odontología en Galerías, Bogotá',
